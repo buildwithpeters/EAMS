@@ -1,0 +1,121 @@
+/* Main header container */
+.header {
+  width: 100%;
+  min-height: 64px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding: 12px 24px;
+
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Search section */
+.header__search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  flex: 1;
+  max-width: 460px;
+  min-width: 0;
+
+  padding: 10px 14px;
+
+  color: var(--color-text-muted);
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.header__search input {
+  width: 100%;
+  min-width: 0;
+
+  color: var(--color-text);
+  background: transparent;
+  border: none;
+  outline: none;
+
+  font-size: 14px;
+}
+.header__search svg{
+    color: var(--color-primary);
+}
+.header__search input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* Right-hand actions */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  flex-shrink: 0;
+}
+
+/* Notification button */
+.header__notification {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  color: var(--color-primary);
+  background-color: transparent;
+  border: none;
+ 
+}
+
+.header__notification:hover {
+  color: var(--color-primary);
+  background-color: var(--color-background);
+}
+
+/* User profile */
+.header__profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Avatar */
+.header__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  color: var(--color-primary);
+  background-color: #dbeafe;
+  border-radius: 50%;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* User information */
+.header__user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.header__user-name {
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.header__user-role {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}

@@ -1,0 +1,204 @@
+/* Modal Overlay */
+.import-modal__overlay{
+    position: fixed;
+    left: 220px;
+    right: 0;
+    bottom: 0;
+    top: 0;    
+    background: rgba(15, 23, 42, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Modal Container */
+.import-modal{
+    width: 100%;
+    max-width: 550px;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Modal Header */
+.import-modal__header{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 22px 24px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.import-modal__header h2{
+    font-size: 19px;
+    color: #1e293b;
+    margin-bottom: 5px;
+}
+
+.import-modal__header p{
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Close Button */
+.import-modal__close{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+}
+
+/* Modal Content */
+.import-modal__content{
+    padding: 24px;
+}
+
+/* Template Section */
+.import-modal__template{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+
+.import-modal__template-icon{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: #eff6ff;
+    color: #2563eb;
+    border-radius: 8px;
+}
+
+.import-modal__template-text{
+    flex: 1;
+}
+
+.import-modal__template-text h3{
+    font-size: 13px;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+
+.import-modal__template-text p{
+    font-size: 11px;
+    color: #64748b;
+}
+
+/* Template Download Button */
+.import-modal__template-button{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    background: #ffffff;
+    border: 1px solid #dbe2ea;
+    border-radius: 6px;
+    color: #334155;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+
+}
+.import-modal__template-button:hover{
+    background: var(--color-primary);
+    color: var(--color-background)
+}
+
+.import-modal__template-button:active{
+    transform: scale(0.97);
+}
+
+/* Upload Section */
+.import-modal__upload{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 9px;
+    text-align: center;
+}
+
+.import-modal__upload-icon{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: #eff6ff;
+    color: #2563eb;
+    border-radius: 50%;
+    cursor: pointer;
+    margin-bottom: 14px;
+}
+
+.import-modal__upload h3{
+    font-size: 15px;
+    color: #1e293b;
+    margin-bottom: 7px;
+}
+
+.import-modal__upload p{
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 16px;
+}
+
+/* Choose File Button */
+.import-modal__upload-button{
+    padding: 9px 18px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease, ;
+}
+.import-modal__upload-button:hover{
+    background: var(--color-primary);
+    color: var(--color-background);
+    
+}
+.import-modal__upload-button:active{
+    transform: scale(0.97);
+}
+
+/* Supported Formats */
+.import-modal__upload-format{
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 12px;
+}
+
+/* Modal Footer */
+.import-modal__footer{
+    display: flex;
+    justify-content: flex-end;
+    padding: 16px 24px;
+    border-top: 1px solid var(--color-border);
+}
+
+/* Cancel Button */
+.import-modal__cancel{
+    padding: 9px 18px;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    color: #4759;
+    font-size: 12px;
+    cursor: pointer;
+}

@@ -1,0 +1,79 @@
+:root {
+font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, “Segoe UI”, sans-serif;
+color: #1e293b;
+background: #f8fafc;
+font-synthesis: none;
+text-rendering: optimizeLegibility;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+
+--color-primary:#1d4ed8;
+--color-sidebar:#172554;
+--color-background:#f8fafc;
+--color-surface:#ffffff;
+--color-text:#1e293b;
+--color-muted:#64748b;
+--color-border:#e2e8f0;
+--color-success:#15803d;
+--color-warning:#b45309;
+--color-danger:#b91c1c;
+/* Dashboard icon colours */
+--color-icon-blue: #2563eb;
+--color-icon-blue-bg: #dbeafe;
+
+--color-icon-green: #16a34a;
+--color-icon-green-bg: #dcfce7;
+
+--color-icon-orange: #ea580c;
+--color-icon-orange-bg: #ffedd5;
+
+--color-icon-red: #dc2626;
+--color-icon-red-bg: #fee2e2;
+
+--color-icon-purple: #9333ea;
+--color-icon-purple-bg: #f3e8ff;
+
+--color-icon-teal: #0d9488;
+--color-icon-teal-bg: #ccfbf1;
+
+
+}
+
+* {
+    box-sizing: border-box;
+    }
+
+html,
+body,
+#root {
+min-width: 320px;
+min-height: 100%;
+margin: 0;
+}
+
+body {
+min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+font: inherit;
+}
+
+button {
+cursor: pointer;
+}
+
+a {
+color: inherit;
+text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+p {
+margin-top: 0;
+}

@@ -1,0 +1,118 @@
+.condition-distribution {
+  min-width: 0;
+  margin-top: 15px;
+  padding: 16px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+/* Heading */
+
+.condition-distribution__heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: var(--color-text-muted);
+}
+
+.condition-distribution__heading svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.condition-distribution__heading h3 {
+  margin: 0 0 5px;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.condition-distribution__heading p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+/* Chart and legend arrangement */
+
+.condition-distribution__content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Doughnut chart */
+
+.condition-distribution__chart {
+  position: relative;
+  width: 47%;
+  max-width: 210px;
+  height: 190px;
+  flex-shrink: 0;
+}
+
+.condition-distribution__center {
+  position: absolute;
+  inset: 0;
+  padding: 0 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.condition-distribution__center strong {
+  color: var(--color-text);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.condition-distribution__center span {
+  margin-top: 3px;
+  color: var(--color-text-muted);
+  font-size: 10px;
+}
+
+/* Legend */
+
+.condition-distribution__legend {
+  flex: 1;
+  min-width: 0;
+}
+
+.condition-distribution__legend-item {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) 30px 30px;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 0;
+  min-height: 30px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 10px;
+}
+
+.condition-distribution__legend-item:last-child {
+  border-bottom: none;
+}
+
+.condition-distribution__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.condition-distribution__name {
+  color: var(--color-text);
+  min-width: 0;
+  overflow-wrap: anywhere;
+ 
+}
+
+.condition-distribution__value,
+.condition-distribution__percentage {
+  color: var(--color-text-muted);
+  text-align: right;
+}

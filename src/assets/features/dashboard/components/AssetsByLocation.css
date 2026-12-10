@@ -1,0 +1,87 @@
+.assets-by-location {
+  min-width: 0;
+  padding: 10px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+}
+
+.assets-by-location__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.assets-by-location__header h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+
+.assets-by-location__view {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  color: var(--color-primary);
+  background: transparent;
+  border: none;
+  font-size: 9px;
+}
+
+.assets-by-location__chart {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.assets-by-location__row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 7px;
+  min-height: 15px;
+}
+
+.assets-by-location__label {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.assets-by-location__bar-track {
+  width: 100%;
+  height: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.assets-by-location__bar {
+  height: 100%;
+  min-width: 2px;
+  border-radius: 0 2px 2px 0;
+}
+
+.assets-by-location__value {
+  color: var(--color-text-muted);
+  font-size: 9px;
+  text-align: right;
+}
+
+.assets-by-location__axis {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 24px;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.assets-by-location__axis-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: 9px;
+  margin-top: 12px;
+}

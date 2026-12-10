@@ -1,0 +1,172 @@
+/* Asset Register Filters */
+.asset-register-filters{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px;
+    margin-bottom: 22px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}
+
+/* Search Input */
+.asset-register-filters__search{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 39px;
+    padding: 0 12px;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    color: var(--color-text-muted);
+}
+
+.asset-register-filters__search input{
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--color-text);
+    font-size: 12px;
+}
+
+.asset-register-filters__search input::placeholder{
+    color: var(--color-text-muted);
+}
+
+/* Filter Dropdowns */
+.asset-register-filters__dropdowns{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* Individual Dropdown */
+.asset-register-filters__dropdown{
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    height: 39px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+}
+
+.asset-register-filters__dropdown select{
+    width: 100%;
+    height: 100%;
+    padding: 0 30px 0 11px;
+    appearance: none;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--color-text);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.asset-register-filters__dropdown select option{
+    color: var(--color-text);
+    background-color: var(--color-surface);
+}
+
+.asset-register-filters__dropdown svg{
+    position: absolute;
+    right: 10px;
+    color: var(--color-text-muted);
+    pointer-events: none;
+}
+
+/* Acquisition Date Picker */
+.asset-register-filters__date{
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    height: 39px;
+    padding: 0 10px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    color: var(--color-text-muted);
+}
+
+.asset-register-filters__date input{
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Filter Action Buttons */
+.asset-register-filters__actions{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* General Button Styling */
+.asset-register-filters__button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 13px;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    font-size: 12px;
+   
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Primary Filter Button */
+.asset-register-filters__button--primary{
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border-color: var(--color-primary);
+}
+
+.asset-register-filters__button--primary:hover{
+    opacity: 0.9;
+}
+
+/* Clear Filters Button */
+.asset-register-filters__button--clear{
+    background-color: var(--color-surface);
+    color: var(--color-text);
+}
+
+.asset-register-filters__button--clear:hover{
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+/* Responsive Layout */
+@media (max-width: 900px){
+    .asset-register-filters__dropdowns{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px){
+    .asset-register-filters__dropdowns{
+        grid-template-columns: 1fr;
+    }
+
+    .asset-register-filters__actions{
+        flex-wrap: wrap;
+    }
+}

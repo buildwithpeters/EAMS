@@ -1,0 +1,485 @@
+/* Asset Register Table Container */
+.asset-register-table{
+    width: 100%;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    overflow: visible;
+    margin-bottom: 22px;
+}
+
+/* Table Toolbar */
+.asset-register-table__toolbar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 54px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Bulk Actions */
+.asset-register-table__bulk-actions{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.asset-register-table__bulk-actions input,
+.asset-register-table__checkbox-column input,
+.asset-register-table tbody input{
+    width: 16px;
+    height: 16px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+/* Bulk Actions Menu */
+.asset-register-table__bulk-menu{
+    position: relative;
+}
+
+/* Bulk Actions Button */
+.asset-register-table__bulk-button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 35px;
+    padding: 0 12px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.asset-register-table__bulk-button:hover{
+    background-color: var(--color-background);
+}
+
+/* Bulk Actions Dropdown */
+.asset-register-table__bulk-dropdown{
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    width: 190px;
+    padding: 5px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.asset-register-table__bulk-dropdown button{
+    padding: 9px 10px;
+    background: transparent;
+    color: var(--color-text);
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.asset-register-table__bulk-dropdown button:hover{
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+.asset-register-table__bulk-dropdown .asset-register-table__bulk-delete{
+    color: #dc2626;
+}
+
+/* Page Size Selector */
+.asset-register-table__page-size{
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text);
+    font-size: 12px;
+}
+
+.asset-register-table__page-size select{
+    width: 105px;
+    height: 35px;
+    padding: 0 27px 0 10px;
+    appearance: none;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+}
+
+.asset-register-table__page-size svg{
+    position: absolute;
+    right: 9px;
+    color: var(--color-text-muted);
+    pointer-events: none;
+}
+
+/* Table Wrapper */
+.asset-register-table__wrapper{
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Main Table */
+.asset-register-table table{
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+/* Table Column Widths */
+.asset-register-table th:nth-child(1),
+.asset-register-table td:nth-child(1){
+    width: 4%;
+}
+
+.asset-register-table th:nth-child(2),
+.asset-register-table td:nth-child(2){
+    width: 9%;
+}
+
+.asset-register-table th:nth-child(3),
+.asset-register-table td:nth-child(3){
+    width: 11%;
+}
+
+.asset-register-table th:nth-child(4),
+.asset-register-table td:nth-child(4){
+    width: 11%;
+}
+
+.asset-register-table th:nth-child(5),
+.asset-register-table td:nth-child(5){
+    width: 10%;
+}
+
+.asset-register-table th:nth-child(6),
+.asset-register-table td:nth-child(6){
+    width: 10%;
+}
+
+.asset-register-table th:nth-child(7),
+.asset-register-table td:nth-child(7){
+    width: 9%;
+}
+
+.asset-register-table th:nth-child(8),
+.asset-register-table td:nth-child(8){
+    width: 13%;
+}
+
+.asset-register-table th:nth-child(9),
+.asset-register-table td:nth-child(9){
+    width: 13%;
+}
+
+.asset-register-table th:nth-child(10),
+.asset-register-table td:nth-child(10){
+    width: 10%;
+}
+
+/* Table Header */
+.asset-register-table thead{
+    background-color: var(--color-background);
+}
+
+.asset-register-table th{
+    height: 43px;
+    padding: 0 9px;
+    color: var(--color-text);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Table Header Checkbox */
+.asset-register-table__checkbox-column{
+    text-align: center !important;
+}
+
+/* Sortable Column */
+.asset-register-table__sortable{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0;
+    background: transparent;
+    color: var(--color-text);
+    border: none;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.asset-register-table__sortable svg{
+    color: var(--color-text-muted);
+}
+
+/* Table Body */
+.asset-register-table tbody tr{
+    height: 44px;
+    border-bottom: 1px solid var(--color-border);
+    transition: background-color 0.2s ease;
+}
+
+.asset-register-table tbody tr:last-child{
+    border-bottom: none;
+}
+
+.asset-register-table tbody tr:hover{
+    background-color: var(--color-background);
+}
+
+/* Table Data Cells */
+.asset-register-table td{
+    position: relative;
+    padding: 0 9px;
+    color: var(--color-text);
+    font-size: 11px;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: ellipsis;
+}
+
+/* Table Checkbox Alignment */
+.asset-register-table tbody td:first-child{
+    text-align: center;
+}
+
+/* Asset ID */
+.asset-register-table__asset-id{
+    font-weight: 600 !important;
+}
+
+/* Status Badges */
+.asset-register-table__badge{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 23px;
+    padding: 0 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Condition Badges */
+.asset-register-table__badge--good{
+    background-color: #d5f5e8;
+    color: #16865b;
+}
+
+.asset-register-table__badge--fair{
+    background-color: #fff0d3;
+    color: #b7791f;
+}
+
+.asset-register-table__badge--poor{
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.asset-register-table__badge--critical{
+    background-color: #fecaca;
+    color: #991b1b;
+}
+
+/* Operational Status Badges */
+.asset-register-table__badge--operational{
+    background-color: #d5f5e8;
+    color: #16865b;
+}
+
+.asset-register-table__badge--repair{
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.asset-register-table__badge--maintenance{
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.asset-register-table__badge--unknown{
+    background-color: #e8edf5;
+    color: #52627a;
+}
+
+.asset-register-table__badge--non-operational{
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+/* Table Action Buttons */
+.asset-register-table__actions{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    overflow: visible;
+}
+
+.asset-register-table__actions button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+    color: var(--color-primary);
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.asset-register-table__actions button:hover{
+    opacity: 0.65;
+}
+
+/* Table Footer */
+.asset-register-table__footer{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 58px;
+    padding: 0 16px;
+    border-top: 1px solid var(--color-border);
+}
+
+.asset-register-table__footer p{
+    margin: 0;
+    color: var(--color-text);
+    font-size: 12px;
+}
+
+/* Pagination */
+.asset-register-table__pagination{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Pagination Buttons */
+.asset-register-table__page-button,
+.asset-register-table__page-number{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 32px;
+    background-color: transparent;
+    color: var(--color-text);
+    border: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.asset-register-table__page-button{
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+}
+
+.asset-register-table__page-button:disabled{
+    color: #aab3c2;
+    cursor: not-allowed;
+}
+
+.asset-register-table__page-number:hover:not(.asset-register-table__page-number--active),
+.asset-register-table__page-button:not(:disabled):hover{
+    background-color: var(--color-background);
+}
+
+/* Active Page */
+.asset-register-table__page-number--active{
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.asset-register-table__page-number--active:hover{
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+/* Responsive Layout */
+@media (max-width: 768px){
+    .asset-register-table__footer{
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .asset-register-table__pagination{
+        flex-wrap: wrap;
+    }
+}
+
+/* Individual Asset Action Menu */
+.asset-register-table__action-menu{
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Individual Asset Action Menu */
+.asset-register-table__action-menu{
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Individual Asset Action Dropdown */
+.asset-action-dropdown{
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 50;
+    width: 150px;
+    padding: 5px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+
+/* Delete Asset Button */
+.asset-action-dropdown__delete{
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 9px 10px !important;
+    background: transparent !important;
+    color: #dc2626 !important;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* Delete Asset Hover */
+.asset-action-dropdown__delete:hover{
+    background-color: #fee2e2 !important;
+    opacity: 1 !important;
+}
