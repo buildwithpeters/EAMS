@@ -9,6 +9,9 @@ import AssetRegisterTable from "./components/AssetRegisterTable"
 import AddAssetModal from "./components/AddAssetModal"
 import AssetSuccessModal from "./components/AssetSuccessModal"
 import ImportAssetModal from "./components/ImportAssetModal"
+import ImportPreviewModal from "./components/ImportPreviewModal"
+
+import type { CsvAssetRow } from "./components/ImportAssetTypes"
 
 
 // Export Assets to CSV
@@ -29,7 +32,6 @@ const exportAssetsToCSV = (
     "Acquisition Date"
   ]
 
-
   // Convert Assets into CSV Rows
   const rows = assetsToExport.map((asset) => [
     asset.id,
@@ -42,7 +44,6 @@ const exportAssetsToCSV = (
     asset.acquisitionDate
   ])
 
-
   // Build CSV Content
   const csvContent = [
     headers.join(","),
@@ -52,7 +53,6 @@ const exportAssetsToCSV = (
       ).join(",")
     )
   ].join("\n")
-
 
   // Create Downloadable CSV File
   const blob = new Blob([csvContent], {
@@ -72,6 +72,7 @@ const exportAssetsToCSV = (
   URL.revokeObjectURL(url)
 
 }
+
 
 // Filter Types
 interface AssetFilters {
@@ -102,6 +103,7 @@ function AssetRegister() {
 
   // Assets State
   const [assets, setAssets] = useState<Asset[]>(() => {
+
     const savedAssets = localStorage.getItem("eam-assets")
 
     if (!savedAssets) {
@@ -113,21 +115,27 @@ function AssetRegister() {
     } catch {
       return initialAssets
     }
+
   })
+
+
   // Export All Assets
-    const handleExportAll = () => {
-  exportAssetsToCSV(assets, "all-assets.csv")
-}
+  const handleExportAll = () => {
+    exportAssetsToCSV(assets, "all-assets.csv")
+  }
 
 
-// Export Filtered Assets
-    const handleExportFiltered = () => {
-  exportAssetsToCSV(filteredAssets, "filtered-assets.csv")
-}   
+  // Export Filtered Assets
+  const handleExportFiltered = () => {
+    exportAssetsToCSV(filteredAssets, "filtered-assets.csv")
+  }
+
 
   // Save Assets to Local Storage
   useEffect(() => {
+
     localStorage.setItem("eam-assets", JSON.stringify(assets))
+
   }, [assets])
 
 
@@ -143,8 +151,100 @@ function AssetRegister() {
   )
 
 
-// Import Modal State
-    const [showImportModal, setShowImportModal] = useState(false)
+  // Import Modal State
+  const [showImportModal, setShowImportModal] = useState(false)
+
+
+  // Import Preview State
+  const [showPreviewModal, setShowPreviewModal] = useState(false)
+
+  const [parsedRows, setParsedRows] = useState<CsvAssetRow[]>([])
+  const [duplicateRows, setDuplicateRows]= useState<CsvAssetRow[]>([])
+
+
+  // Handle Successfully Parsed CSV Records
+ // Handle Successfully Parsed CSV Records
+const handleParsedRows = (rows: CsvAssetRow[]) => {
+
+  // Get existing Asset IDs
+  const existingAssetIds = new Set(
+    assets.map((asset) => asset.id.trim().toLowerCase())
+  )
+
+  // Track IDs already encountered in the uploaded CSV
+  const uploadedAssetIds = new Set<string>()
+
+  // Store unique and duplicate records separately
+  const uniqueRows: CsvAssetRow[] = []
+  const duplicates: CsvAssetRow[] = []
+
+  rows.forEach((row) => {
+
+    const assetId = row["Asset ID"].trim().toLowerCase()
+
+    if (
+      existingAssetIds.has(assetId) ||
+      uploadedAssetIds.has(assetId)
+    ) {
+
+      duplicates.push(row)
+
+    } else {
+
+      uniqueRows.push(row)
+
+      uploadedAssetIds.add(assetId)
+
+    }
+
+  })
+
+  // Save Results
+  setParsedRows(uniqueRows)
+  setDuplicateRows(duplicates)
+
+  // Switch Modals
+  setShowImportModal(false)
+  setShowPreviewModal(true)
+
+}
+
+// Handle Confirming Asset Import
+const handleConfirmImport = () => {
+
+  // Convert CSV Records into Asset Objects
+  const importedAssets: Asset[] = parsedRows.map((row) => ({
+
+    id: row["Asset ID"].trim(),
+    name: row["Asset Name"].trim(),
+    assetClass: row["Asset Class"].trim(),
+    location: row.Location.trim(),
+    department: row.Department.trim(),
+    condition: row.Condition.trim(),
+    operationalStatus: row["Operational Status"].trim(),
+    acquisitionDate: row["Acquisition Date"].trim()
+
+  }))
+
+
+  // Add Imported Assets to Existing Assets
+  setAssets((previousAssets) => [
+    ...previousAssets,
+    ...importedAssets
+  ])
+
+
+  // Close Preview Modal
+  setShowPreviewModal(false)
+
+  // Clear Previous Import Data
+  setParsedRows([])
+  setDuplicateRows([])
+
+  // Show Success Modal
+  setShowSuccessModal(true)
+
+}
   // Filter Assets
   const filteredAssets = assets.filter((asset) => {
 
@@ -197,6 +297,7 @@ function AssetRegister() {
   // Add Asset Modal State
   const [showAddAssetModal, setShowAddAssetModal] = useState(false)
 
+
   // Success Modal State
   const [showSuccessModal, setShowSuccessModal] = useState(false)
 
@@ -238,19 +339,20 @@ function AssetRegister() {
         onAddAsset={() => setShowAddAssetModal(true)}
         onExportAll={handleExportAll}
         onExportFiltered={handleExportFiltered}
-        onImport ={()=>setShowImportModal(true)}
+        onImport={() => setShowImportModal(true)}
       />
 
-      <AssetRegisterFilters 
+
+      <AssetRegisterFilters
         draftFilters={draftFilters}
         setDraftFilters={setDraftFilters}
-        onApplyFilters={()=>setAppliedFilters(draftFilters)}
-        onClearFilters={()=>{
-            setDraftFilters(defaultFilters)
-            setAppliedFilters(defaultFilters)
+        onApplyFilters={() => setAppliedFilters(draftFilters)}
+        onClearFilters={() => {
+          setDraftFilters(defaultFilters)
+          setAppliedFilters(defaultFilters)
         }}
-      
       />
+
 
       <AssetRegisterTable
         assets={filteredAssets}
@@ -272,10 +374,28 @@ function AssetRegister() {
       {/* Success Modal */}
       {showSuccessModal && <AssetSuccessModal />}
 
+
+      {/* Import Asset Modal */}
       {showImportModal && (
+
         <ImportAssetModal
-            onClose={()=>setShowImportModal(false)}
+          onClose={() => setShowImportModal(false)}
+          onParsed={handleParsedRows}
         />
+
+      )}
+
+
+      {/* Import Preview Modal */}
+      {showPreviewModal && (
+
+        <ImportPreviewModal
+          parsedRows={parsedRows}
+          duplicateRows={duplicateRows}
+          onClose={() => setShowPreviewModal(false)}
+          onConfirm={handleConfirmImport}
+        />
+
       )}
 
     </div>
